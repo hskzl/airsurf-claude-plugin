@@ -1,13 +1,13 @@
 {
   "name": "airsurf",
   "displayName": "Airsurf",
-  "version": "1.0.0",
-  "description": "One shared context for all your AI tools: your team's docs, issues, projects, calendar and designs in Airsurf. Pull a project's context before you work, do anything in Airsurf from Claude Code, and save what was decided.",
+  "version": "1.0.1",
+  "description": "Read linked Airsurf project context and save requested decisions or follow-up issues through the Airsurf MCP server.",
   "author": {
     "name": "Airsurf Software Pte. Ltd.",
     "url": "https://airsurf.app"
   },
-  "homepage": "https://airsurf.app/developers/ecosystem#mcp",
+  "homepage": "https://github.com/hskzl/airsurf-claude-plugin",
   "repository": "https://github.com/hskzl/airsurf-claude-plugin",
   "license": "MIT",
   "keywords": [
@@ -20,7 +20,7 @@
     "context"
   ],
   "privacyPolicyUrl": "https://airsurf.app/legal/privacy",
-  "documentationUrl": "https://airsurf.app/developers/ecosystem#mcp",
-  "supportUrl": "https://airsurf.app/support",
+  "documentationUrl": "https://github.com/hskzl/airsurf-claude-plugin#readme",
+  "supportUrl": "https://github.com/hskzl/airsurf-claude-plugin/issues",
   "termsOfServiceUrl": "https://airsurf.app/legal/terms"
 }

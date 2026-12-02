@@ -1,25 +1,28 @@
 # Airsurf for Claude Code
 
-[Airsurf](https://airsurf.app) is one workspace for a team's docs, issues, projects, calendar and designs, linked so a
-change shows everywhere. This plugin gives Claude Code the same context as every other AI tool you connect to Airsurf:
+This plugin connects Claude Code to an existing Airsurf Workspace. The configured MCP endpoint is
+`https://airsurf.app/api/v1/eco/mcp`. It requires a reachable Workspace service and an authorized Airsurf account.
 
-- **MCP server** `https://airsurf.app/api/v1/eco/mcp` — search, read, create and link docs, issues, projects and
-  events; branch names and pull-request links for issues. Sign-in is OAuth in your browser; Claude Code only gets what
-  your Airsurf account may see, and every change can be undone.
-- **Skill `airsurf-context`** — before working on an issue, Claude reads its brief, decisions and linked work.
-- **Skill `save-to-airsurf`** — at the end, Claude saves what was decided as a page, issues or a comment.
+- **airsurf-context** reads the brief, decisions and related work for a project or issue you identify.
+- **save-to-airsurf** saves the outcome you ask to share as a page, issues or a comment in the selected workspace.
 
 ## Install
 
     /plugin marketplace add hskzl/airsurf-claude-plugin
     /plugin install airsurf@airsurf
 
-Then run `/mcp`, choose **airsurf** and sign in. Without the plugin, the server alone:
+Open `/mcp`, select the Airsurf server, and follow its sign-in prompt if available. Check that
+the service exposes tools for your account, then ask Claude to read an issue you already know.
+If the server is unavailable, ask your Workspace administrator for the current service address.
+Opening the product homepage does not verify the MCP connection.
+
+To configure only the MCP server instead of installing the plugin:
 
     claude mcp add --transport http airsurf https://airsurf.app/api/v1/eco/mcp
 
-## Links
+## Saving work
 
-- Docs: https://airsurf.app/developers/ecosystem#mcp
-- Privacy: https://airsurf.app/legal/privacy
-- Support: https://airsurf.app/support
+Name the destination team or issue when asking Claude to save. Claude reports the records
+the service confirms. Undo availability depends on the operation and the connected service.
+
+Report plugin issues at https://github.com/hskzl/airsurf-claude-plugin/issues.

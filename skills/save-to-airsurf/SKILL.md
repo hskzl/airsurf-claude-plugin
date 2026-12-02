@@ -1,13 +1,12 @@
 ---
 name: save-to-airsurf
-description: Save what was decided or learned in this session to Airsurf - as a page, as issues, or as a comment on the issue being worked on. Use when the person says "save this", "write it down", "file issues for these", or at the end of a piece of work they want the team to see.
+description: Save decisions or follow-up work to Airsurf when the person asks to share them as a page, issues or a comment.
 ---
 
 # Save the outcome to Airsurf
 
-1. Decide the right shape and say it in one line before writing:
-   - decisions and notes from the conversation: `save_chat` (a page with a title, summary, decisions and links);
-   - follow-up work: `create_issues` in the right team (`workspace_info` lists teams);
-   - progress on the issue at hand: `comment` on it.
-2. Keep it short and factual. Link the related issue, page or pull request.
-3. Return the links. Every change can be undone with `undo_change`.
+1. Identify the requested destination and content. Use the current issue or named team when unambiguous. If multiple teams or records match, show the choices and ask which one to use before writing.
+2. Use the tools advertised by the connected Airsurf server. For a decision page, use `save_chat` if available. For follow-up work, use `create_issues` in the selected team (`workspace_info` can list teams). For progress on an existing issue, use `comment`.
+3. Save a concise summary of the requested material with relevant links. If the write tool is unavailable or access was declined, return the prepared text and identify the missing permission or operation.
+4. Report the IDs or links returned for successful writes. For a partial batch, distinguish the confirmed records from the remaining items. If a request times out after submission, check the destination using an available read tool before retrying. If the result cannot be verified, report it as unknown.
+5. Offer undo only when the connected service supports it for the specific change.
