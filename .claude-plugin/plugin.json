@@ -4,8 +4,7 @@
   "version": "1.0.1",
   "description": "Read linked Airsurf project context and save requested decisions or follow-up issues through the Airsurf MCP server.",
   "author": {
-    "name": "Airsurf Software Pte. Ltd.",
-    "url": "https://airsurf.app"
+    "name": "Airsurf Software Pte. Ltd."
   },
   "homepage": "https://github.com/hskzl/airsurf-claude-plugin",
   "repository": "https://github.com/hskzl/airsurf-claude-plugin",
@@ -19,8 +18,14 @@
     "pull-requests",
     "context"
   ],
-  "privacyPolicyUrl": "https://airsurf.app/legal/privacy",
   "documentationUrl": "https://github.com/hskzl/airsurf-claude-plugin#readme",
   "supportUrl": "https://github.com/hskzl/airsurf-claude-plugin/issues",
-  "termsOfServiceUrl": "https://airsurf.app/legal/terms"
+  "userConfig": {
+    "workspace_mcp_url": {
+      "type": "string",
+      "title": "Workspace MCP URL",
+      "description": "The full HTTPS MCP endpoint provided by your Airsurf Workspace administrator, without credentials.",
+      "required": true
+    }
+  }
 }

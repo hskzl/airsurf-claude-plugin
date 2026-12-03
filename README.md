@@ -1,24 +1,28 @@
 # Airsurf for Claude Code
 
-This plugin connects Claude Code to an existing Airsurf Workspace. The configured MCP endpoint is
-`https://airsurf.app/api/v1/eco/mcp`. It requires a reachable Workspace service and an authorized Airsurf account.
+This plugin connects Claude Code to an existing Airsurf Workspace. Get the full HTTPS MCP endpoint from your Workspace administrator and sign in with an authorized account. The previous `airsurf.app/api/v1/eco/mcp` endpoint is unavailable. The service on `airsurf.app` handles store order support.
 
 - **airsurf-context** reads the brief, decisions and related work for a project or issue you identify.
 - **save-to-airsurf** saves the outcome you ask to share as a page, issues or a comment in the selected workspace.
 
 ## Install
 
-    /plugin marketplace add hskzl/airsurf-claude-plugin
-    /plugin install airsurf@airsurf
+In Claude Code, run:
 
-Open `/mcp`, select the Airsurf server, and follow its sign-in prompt if available. Check that
-the service exposes tools for your account, then ask Claude to read an issue you already know.
-If the server is unavailable, ask your Workspace administrator for the current service address.
-Opening the product homepage does not verify the MCP connection.
+```text
+/plugin marketplace add hskzl/airsurf-claude-plugin
+/plugin install airsurf@airsurf
+```
 
-To configure only the MCP server instead of installing the plugin:
+Enter the administrator-provided endpoint in **Workspace MCP URL**. If the plugin is already installed, run `/plugin configure airsurf@airsurf` to set the address. Use a URL without embedded credentials.
 
-    claude mcp add --transport http airsurf https://airsurf.app/api/v1/eco/mcp
+Open `/mcp`, select the Airsurf server, and follow the sign-in prompt if one appears. When it shows as connected, try `/airsurf:airsurf-context` with a known issue ID. Use `/airsurf:save-to-airsurf` when you have chosen where to save a decision or task.
+
+For a standalone MCP connection, skip the plugin and replace the example URL with the endpoint your administrator gave you:
+
+```sh
+claude mcp add --transport http airsurf 'https://workspace.example.com/api/v1/eco/mcp'
+```
 
 ## Saving work
 

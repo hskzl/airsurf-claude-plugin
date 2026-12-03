@@ -1,1 +1,5 @@
-{ "mcpServers": { "airsurf": { "type": "http", "url": "https://airsurf.app/api/v1/eco/mcp" } } }
+{
+  "mcpServers": {
+    "airsurf": { "type": "http", "url": "${user_config.workspace_mcp_url}" }
+  }
+}
