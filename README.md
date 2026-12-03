@@ -1,25 +1,32 @@
 # Airsurf for Claude Code
 
-[Airsurf](https://airsurf.app) is one workspace for a team's docs, issues, projects, calendar and designs, linked so a
-change shows everywhere. This plugin gives Claude Code the same context as every other AI tool you connect to Airsurf:
+This plugin connects Claude Code to an existing Airsurf Workspace. Get the full HTTPS MCP endpoint from your Workspace administrator and sign in with an authorized account. The previous `airsurf.app/api/v1/eco/mcp` endpoint is unavailable. The service on `airsurf.app` handles store order support.
 
-- **MCP server** `https://airsurf.app/api/v1/eco/mcp` — search, read, create and link docs, issues, projects and
-  events; branch names and pull-request links for issues. Sign-in is OAuth in your browser; Claude Code only gets what
-  your Airsurf account may see, and every change can be undone.
-- **Skill `airsurf-context`** — before working on an issue, Claude reads its brief, decisions and linked work.
-- **Skill `save-to-airsurf`** — at the end, Claude saves what was decided as a page, issues or a comment.
+- **airsurf-context** reads the brief, decisions and related work for a project or issue you identify.
+- **save-to-airsurf** saves the outcome you ask to share as a page, issues or a comment in the selected workspace.
 
 ## Install
 
-    /plugin marketplace add hskzl/airsurf-claude-plugin
-    /plugin install airsurf@airsurf
+In Claude Code, run:
 
-Then run `/mcp`, choose **airsurf** and sign in. Without the plugin, the server alone:
+```text
+/plugin marketplace add hskzl/airsurf-claude-plugin
+/plugin install airsurf@airsurf
+```
 
-    claude mcp add --transport http airsurf https://airsurf.app/api/v1/eco/mcp
+Enter the administrator-provided endpoint in **Workspace MCP URL**. If the plugin is already installed, run `/plugin configure airsurf@airsurf` to set the address. Use a URL without embedded credentials.
 
-## Links
+Open `/mcp`, select the Airsurf server, and follow the sign-in prompt if one appears. When it shows as connected, try `/airsurf:airsurf-context` with a known issue ID. Use `/airsurf:save-to-airsurf` when you have chosen where to save a decision or task.
 
-- Docs: https://airsurf.app/developers/ecosystem#mcp
-- Privacy: https://airsurf.app/legal/privacy
-- Support: https://airsurf.app/support
+For a standalone MCP connection, skip the plugin and replace the example URL with the endpoint your administrator gave you:
+
+```sh
+claude mcp add --transport http airsurf 'https://workspace.example.com/api/v1/eco/mcp'
+```
+
+## Saving work
+
+Name the destination team or issue when asking Claude to save. Claude reports the records
+the service confirms. Undo availability depends on the operation and the connected service.
+
+Report plugin issues at https://github.com/hskzl/airsurf-claude-plugin/issues.
